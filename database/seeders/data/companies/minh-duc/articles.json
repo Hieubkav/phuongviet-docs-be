@@ -1,0 +1,2139 @@
+{
+  "articles": [
+    {
+      "id": "md-bh-tao-don-hang",
+      "companyId": "minh-duc",
+      "menuId": "md-ban-hang",
+      "title": "Tạo đơn hàng",
+      "slug": "tao-don-hang",
+      "description": "Hướng dẫn tạo đơn hàng bán hàng.",
+      "status": "published",
+      "order": 1,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-05-10T09:30:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hướng dẫn tạo đơn hàng bán hàng trong phân hệ Bán hàng của Công ty Minh Đức."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mục đích nghiệp vụ"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ghi nhận đơn đặt hàng của khách hàng, làm cơ sở cho xuất kho và lập hóa đơn bán ra."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Điều kiện thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Khách hàng và hàng hóa đã được khai báo trong danh mục."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Có báo giá/thoả thuận với khách hàng."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào Phân hệ Bán hàng > Tạo đơn hàng."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn \"Thêm mới\", chọn khách hàng, ngày giao, điều khoản thanh toán."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhập chi tiết hàng bán: mã hàng, số lượng, đơn giá, chiết khấu, thuế."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Lưu và xác nhận đơn hàng."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Kết quả đạt được"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Đơn hàng bán được tạo, theo dõi được trạng thái giao hàng và thanh toán."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-bh-tao-hoa-don",
+      "companyId": "minh-duc",
+      "menuId": "md-ban-hang",
+      "title": "Tạo hóa đơn",
+      "slug": "tao-hoa-don",
+      "description": "Hướng dẫn tạo hóa đơn bán hàng.",
+      "status": "draft",
+      "order": 2,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-03-01T08:00:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Nội dung đang được cập nhật."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-mh-tao-don-hang",
+      "companyId": "minh-duc",
+      "menuId": "md-mua-hang",
+      "title": "Tạo đơn mua hàng - hóa đơn",
+      "slug": "tao-don-hang",
+      "description": "Hướng dẫn tạo đơn hàng mua hàng trong phân hệ Mua hàng.",
+      "status": "published",
+      "order": 1,
+      "images": [
+        {
+          "id": "img_hr2ythdudns2",
+          "name": "mxoddns2-img_hr2ythdudns2-607e90f9-49cd-40d2-8852-4e5d68a15c46.png",
+          "path": "/uploads/minh-duc/tao-don-hang/mxoddns2-img_hr2ythdudns2-607e90f9-49cd-40d2-8852-4e5d68a15c46.png",
+          "size": 80218
+        },
+        {
+          "id": "img_uu0e3it1f6f8",
+          "name": "mxodf6f8-img_uu0e3it1f6f8-image.png",
+          "path": "/uploads/minh-duc/tao-don-hang/mxodf6f8-img_uu0e3it1f6f8-image.png",
+          "size": 65642
+        },
+        {
+          "id": "img_y9wmxfrphm0g",
+          "name": "mxodhm0g-img_y9wmxfrphm0g-image.png",
+          "path": "/uploads/minh-duc/tao-don-hang/mxodhm0g-img_y9wmxfrphm0g-image.png",
+          "size": 96140
+        }
+      ],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-12-15T07:29:47.926Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Thực hiện quy trình mua hàng từ khâu tạo đơn mua hàng, nhận hàng đến tạo hóa đơn, đảm bảo hàng hóa được nhập kho và công nợ nhà cung cấp được ghi nhận."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "BƯỚC 1. MUA HÀNG"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào phân hệ "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Mua hàng → Đơn hàng → Đơn hàng"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Mới"
+                      },
+                      {
+                        "type": "text",
+                        "text": " để tạo đơn hàng."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Chọn nhà cung cấp, "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "textStyle",
+                            "attrs": {
+                              "color": "#e60000",
+                              "fontSize": null,
+                              "fontFamily": null
+                            }
+                          }
+                        ],
+                        "text": "nhập ngày đặt hàng (NGÀY HỆ THỐNG TẠO RA SỐ LÔ)."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Thêm sản phẩm, số lô (nếu có), số lượng, đơn giá và VAT."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kiểm tra thông tin và nhấn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Xác nhận"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/tao-don-hang/mxoddns2-img_hr2ythdudns2-607e90f9-49cd-40d2-8852-4e5d68a15c46.png",
+              "alt": "607e90f9-49cd-40d2-8852-4e5d68a15c46.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "BƯỚC 2. NHẬN HÀNG"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Mở đơn mua hàng và chọn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Phiếu nhập kho"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kiểm tra số lượng thực nhận, "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "textStyle",
+                            "attrs": {
+                              "color": "#fb0000",
+                              "fontSize": null,
+                              "fontFamily": null
+                            }
+                          }
+                        ],
+                        "text": "Điền ngày dịch chuyển thực tế (nếu có) - là lùi ngày về quá khứ."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Xác nhận"
+                      },
+                      {
+                        "type": "text",
+                        "text": " để hoàn tất nhập kho."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/tao-don-hang/mxodf6f8-img_uu0e3it1f6f8-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "BƯỚC 3. TẠO HÓA ĐƠN"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Mở đơn mua hàng và chọn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Tạo hóa đơn"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhập ngày hóa đơn và ngày hạch toán (nếu có)."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bổ sung các khoản giảm trừ, chi phí liên quan (nếu có)."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kiểm tra thông tin và nhấn "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Xác nhận"
+                      },
+                      {
+                        "type": "text",
+                        "text": " để hoàn tất hóa đơn."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/tao-don-hang/mxodhm0g-img_y9wmxfrphm0g-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-mh-tao-hoa-don",
+      "companyId": "minh-duc",
+      "menuId": "md-mua-hang",
+      "title": "Xem danh sách đơn hàng",
+      "slug": "tao-hoa-don",
+      "description": "",
+      "status": "published",
+      "order": 2,
+      "images": [
+        {
+          "id": "img_j29r0q3gp5uz",
+          "name": "mxodp5uz-img_j29r0q3gp5uz-image.png",
+          "path": "/uploads/minh-duc/tao-hoa-don/mxodp5uz-img_j29r0q3gp5uz-image.png",
+          "size": 150315
+        },
+        {
+          "id": "img_tbq8qodhrq2y",
+          "name": "mxodrq2y-img_tbq8qodhrq2y-image.png",
+          "path": "/uploads/minh-duc/tao-hoa-don/mxodrq2y-img_tbq8qodhrq2y-image.png",
+          "size": 125178
+        }
+      ],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-12-15T07:29:07.363Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Xem và tra cứu danh sách đơn mua hàng đã được tạo trên hệ thống."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào phân hệ "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Mua hàng → Đơn hàng → Đơn hàng"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hệ thống hiển thị danh sách các đơn mua hàng."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Sử dụng bộ lọc hoặc thanh tìm kiếm để tra cứu đơn hàng theo nhà cung cấp, ngày đặt hàng hoặc trạng thái."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn vào đơn hàng cần xem để kiểm tra thông tin chi tiết."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/tao-hoa-don/mxodp5uz-img_j29r0q3gp5uz-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Xem chi tiết đơn hàng"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/tao-hoa-don/mxodrq2y-img_tbq8qodhrq2y-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-sx-bao-cao",
+      "companyId": "minh-duc",
+      "menuId": "md-san-xuat",
+      "title": "Báo cáo lệnh sản xuất",
+      "slug": "bao-cao-lenh-san-xuat",
+      "description": "Xem báo cáo tổng hợp lệnh sản xuất.",
+      "status": "draft",
+      "order": 5,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-03-01T08:00:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Nội dung đang được cập nhật."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-sx-ds-lenh",
+      "companyId": "minh-duc",
+      "menuId": "md-san-xuat",
+      "title": "Danh sách lệnh sản xuất",
+      "slug": "danh-sach-lenh-san-xuat",
+      "description": "Theo dõi và quản lý danh sách lệnh sản xuất.",
+      "status": "published",
+      "order": 1,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-12-15T01:12:22.659Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Màn hình Danh sách lệnh sản xuất cho phép theo dõi toàn bộ lệnh sản xuất trong Công ty Minh Đức."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "textAlign": null,
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mục đích nghiệp vụ"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Tổng hợp các lệnh sản xuất đã lập."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Theo dõi trạng thái thực hiện (Mới, Đang sản xuất, Hoàn thành, Hủy)."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hỗ trợ tìm kiếm, lọc và xuất báo cáo nhanh."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "textAlign": null,
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Điều kiện thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Người dùng có quyền truy cập phân hệ Sản xuất."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Dữ liệu lệnh sản xuất đã được lập trên hệ thống."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "textAlign": null,
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào Phân hệ Sản xuất > Danh sách lệnh sản xuất."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Sử dụng bộ lọc theo ngày, trạng thái, mã lệnh, sản phẩm."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn vào mã lệnh để xem chi tiết hoặc cập nhật trạng thái."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "textAlign": null,
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Kết quả đạt được"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Người dùng nắm được tình hình thực hiện các lệnh sản xuất và có thông tin để điều hành kế hoạch sản xuất."
+              }
+            ]
+          }
+        ]
+      },
+      "attachments": [
+        {
+          "id": "att_ydwd9q8ob4e6",
+          "name": "NoteOnSupplement.pdf",
+          "path": "/uploads/minh-duc/danh-sach-lenh-san-xuat/attachments/mxo0b4e6-att_ydwd9q8ob4e6-noteonsupplement.pdf",
+          "size": 283784,
+          "mime": "application/pdf"
+        },
+        {
+          "id": "att_idmdhj3wb8fh",
+          "name": "Hop_dong_cho_thue_muon_o_nho_mau.docx",
+          "path": "/uploads/minh-duc/danh-sach-lenh-san-xuat/attachments/mxo0b8fh-att_idmdhj3wb8fh-hop_dong_cho_thue_muon_o_nho_mau.docx",
+          "size": 38936,
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
+      ]
+    },
+    {
+      "id": "md-sx-lenh-lo",
+      "companyId": "minh-duc",
+      "menuId": "md-san-xuat",
+      "title": "Lập lệnh theo Lô",
+      "slug": "lap-lenh-theo-lo",
+      "description": "Hướng dẫn lập lệnh sản xuất theo lô.",
+      "status": "published",
+      "order": 2,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-05-10T09:30:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hướng dẫn lập lệnh sản xuất theo lô cho Công ty Minh Đức."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mục đích nghiệp vụ"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Tạo lệnh sản xuất theo lô để quản lý sản xuất theo từng đợt/lô hàng, thuận tiện cho truy xuất nguồn gốc và kiểm soát chất lượng."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Điều kiện thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Đã có định mức nguyên vật liệu (BOM) cho sản phẩm."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Đã có kế hoạch sản xuất hoặc yêu cầu sản xuất."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kho nguyên liệu đủ đáp ứng (hoặc có kế hoạch cung ứng)."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào Phân hệ Sản xuất > Lập lệnh theo Lô."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nhấn \"Thêm mới\" và chọn sản phẩm, số lượng, ngày bắt đầu/kết thúc."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hệ thống gợi ý nguyên vật liệu theo định mức; người dùng kiểm tra và điều chỉnh."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Lưu và phát hành lệnh sản xuất."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Kết quả đạt được"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Lệnh sản xuất theo lô được tạo với mã lô duy nhất."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nguyên vật liệu được giữ/đề nghị xuất theo lệnh."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-sx-lenh-lo-nl",
+      "companyId": "minh-duc",
+      "menuId": "md-san-xuat",
+      "title": "Lập lệnh theo Lô Nguyên liệu",
+      "slug": "lap-lenh-theo-lo-nguyen-lieu",
+      "description": "Hướng dẫn lập lệnh sản xuất theo lô nguyên liệu.",
+      "status": "draft",
+      "order": 3,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-03-01T08:00:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Nội dung đang được cập nhật."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mục đích nghiệp vụ"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Mô tả mục đích nghiệp vụ."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Nội dung sẽ được bổ sung."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-sx-nhap-tg",
+      "companyId": "minh-duc",
+      "menuId": "md-san-xuat",
+      "title": "Nhập thời gian sản xuất theo ngày",
+      "slug": "nhap-thoi-gian-san-xuat-theo-ngay",
+      "description": "Ghi nhận thời gian sản xuất thực tế theo ngày.",
+      "status": "draft",
+      "order": 4,
+      "images": [],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-03-01T08:00:00.000Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Nội dung đang được cập nhật."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-tk-xuat-btp",
+      "companyId": "minh-duc",
+      "menuId": "md-ton-kho",
+      "title": "Đề nghị xuất kho BTP",
+      "slug": "de-nghi-xuat-kho-btp",
+      "description": "Hướng dẫn lập đề nghị xuất kho bán thành phẩm.",
+      "status": "published",
+      "order": 1,
+      "images": [
+        {
+          "id": "img_749ywx8o130g",
+          "name": "mxoe130g-img_749ywx8o130g-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe130g-img_749ywx8o130g-image.png",
+          "size": 58566
+        },
+        {
+          "id": "img_xq9cdu832a15",
+          "name": "mxoe2a15-img_xq9cdu832a15-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe2a15-img_xq9cdu832a15-image.png",
+          "size": 173462
+        },
+        {
+          "id": "img_7cs346hw4hav",
+          "name": "mxoe4hav-img_7cs346hw4hav-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe4hav-img_7cs346hw4hav-image.png",
+          "size": 149087
+        },
+        {
+          "id": "img_zllc5eoia2o4",
+          "name": "mxoea2o4-img_zllc5eoia2o4-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoea2o4-img_zllc5eoia2o4-image.png",
+          "size": 147402
+        },
+        {
+          "id": "img_emerv9rjaozx",
+          "name": "mxoeaozx-img_emerv9rjaozx-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoeaozx-img_emerv9rjaozx-image.png",
+          "size": 217024
+        }
+      ],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-12-15T07:44:24.644Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Xem sơ đồ kho để nắm thông tin cấu trúc, vị trí và cách bố trí hàng hóa trong từng khu vực kho."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào phân hệ "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Tồn kho → Sơ đồ kho"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hệ thống hiển thị danh sách các khu vực kho."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Chọn khu vực cần xem để kiểm tra sơ đồ, số lượng vị trí và danh mục sản phẩm."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Tra cứu các khu vực kho như: "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "BTP-Kho trứng muối, BTP-Kho trứng gân, Bán Trứng Dập, NL-Trứng, TP-Kho lòng đỏ trứng muối - Trứng ăn liền"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe130g-img_749ywx8o130g-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Chọn Sơ đồ kho cần xuất hàng"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe2a15-img_xq9cdu832a15-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Chọn nút \"Đề nghị xuất kho\", chọn các lô cần xuất hàng"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoe4hav-img_7cs346hw4hav-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Chọn hoạt động để thực hiện nghiệp vụ, Ví dụ chọn Sản xuất, hệ thống sẽ tạo ra các Lệnh sản xuất"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoea2o4-img_zllc5eoia2o4-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Chọn nút \"In PDF\" để in phiếu xuất kho"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-kho-btp/mxoeaozx-img_emerv9rjaozx-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-tk-xuat-tn",
+      "companyId": "minh-duc",
+      "menuId": "md-ton-kho",
+      "title": "Xuất thí nghiệm, xuất nhà ăn, tặng khách hàng",
+      "slug": "de-nghi-xuat-tn-tang-kh",
+      "description": "Đề nghị xuất hàng trải nghiệm, tặng khách hàng.",
+      "status": "published",
+      "order": 2,
+      "images": [
+        {
+          "id": "img_7583817ekkcx",
+          "name": "mxoekkcx-img_7583817ekkcx-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoekkcx-img_7583817ekkcx-image.png",
+          "size": 157402
+        },
+        {
+          "id": "img_wfeng4lzmm9r",
+          "name": "mxoemm9r-img_wfeng4lzmm9r-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoemm9r-img_wfeng4lzmm9r-image.png",
+          "size": 163609
+        },
+        {
+          "id": "img_urr36w74ndue",
+          "name": "mxoendue-img_urr36w74ndue-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoendue-img_urr36w74ndue-image.png",
+          "size": 163444
+        },
+        {
+          "id": "img_5lfjbmr6ohzk",
+          "name": "mxoeohzk-img_5lfjbmr6ohzk-image.png",
+          "path": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoeohzk-img_5lfjbmr6ohzk-image.png",
+          "size": 172567
+        }
+      ],
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "updatedAt": "2026-12-15T07:57:00.463Z",
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Các bước thực hiện"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vào phân hệ "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "text": "Tồn kho → Báo cáo → Tồng kho thành phẩm theo Lô"
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hệ thống hiển thị danh sách các lô thành phẩm"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoekkcx-img_7583817ekkcx-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "Thực hiện các nghiệp vụ theo nhu cầu:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Xuất thí nghiệm: Chọn ngày xuất -> Hệ thống thực hiện phiếu xuất kho nội bộ"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoemm9r-img_wfeng4lzmm9r-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Xuất nhà ăn: Chọn ngày xuất -> Hệ thống thực hiện phiếu xuất kho nội bộ"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoendue-img_urr36w74ndue-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Xuất tặng: Chọn khách hàng, chọn ngày xuất -> Hệ thống thực hiện Tạo ra đơn hàng 0 đồng."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "/uploads/minh-duc/de-nghi-xuat-tn-tang-kh/mxoeohzk-img_5lfjbmr6ohzk-image.png",
+              "alt": "image.png",
+              "title": null,
+              "width": "100%",
+              "height": null,
+              "align": "center",
+              "caption": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
