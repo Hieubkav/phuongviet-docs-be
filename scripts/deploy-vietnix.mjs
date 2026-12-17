@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LOG_FILE = resolve(ROOT_DIR, 'storage/logs/deploy-hook.log');
 const SSH_HOST = process.env.DEPLOY_SSH_HOST || 'vietnix-phuongviet-docs-be';
-const REMOTE_DIR = process.env.DEPLOY_REMOTE_DIR || '~/docs.phuongvietit.vn';
+const REMOTE_DIR = process.env.DEPLOY_REMOTE_DIR || '~/be-docs.phuongvietit.vn';
 const TARGET_BRANCH = process.env.DEPLOY_BRANCH || 'master';
 const ZERO_SHA = '0000000000000000000000000000000000000000';
 const REMOTE_CMD = `cd ${REMOTE_DIR} && git pull origin ${TARGET_BRANCH} && php artisan optimize:clear`;
