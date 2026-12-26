@@ -47,10 +47,57 @@ class PublicDocController extends Controller
             ->map(fn ($a) => $a->toApiArray())
             ->values();
 
+        $publishedIds = array_flip($articles->pluck('id')->all());
+        $menuData['items'] = $this->filterPublicMenuItems($menuData['items'] ?? [], $publishedIds);
+
         return response()->json([
             'company' => $company->toApiArray(),
             'menu' => $menuData,
             'articles' => $articles,
         ]);
+    }
+
+    /**
+     * Loại bỏ các mục ẩn và bài viết chưa xuất bản (draft/hidden) khỏi menu public.
+     */
+    private function filterPublicMenuItems(array $nodes, array $publishedIds): array
+    {
+        $filtered = [];
+
+        foreach ($nodes as $node) {
+            if (! is_array($node) || ! empty($node['hidden'])) {
+                continue;
+            }
+
+            $type = $node['type'] ?? null;
+
+            if ($type === 'toc') {
+                $filtered[] = $node;
+
+                continue;
+            }
+
+            if ($type === 'article') {
+                $articleId = $node['articleId'] ?? null;
+                if (is_string($articleId) && isset($publishedIds[$articleId])) {
+                    $filtered[] = $node;
+                }
+
+                continue;
+            }
+
+            if ($type === 'group') {
+                $children = $this->filterPublicMenuItems(
+                    is_array($node['children'] ?? null) ? $node['children'] : [],
+                    $publishedIds,
+                );
+                if (count($children) > 0) {
+                    $node['children'] = $children;
+                    $filtered[] = $node;
+                }
+            }
+        }
+
+        return $filtered;
     }
 }

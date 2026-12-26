@@ -284,4 +284,30 @@ class HdsdApiTest extends TestCase
             ])
             ->assertStatus(422);
     }
+
+    public function test_public_menu_excludes_draft_and_hidden_articles(): void
+    {
+        $detail = $this->getJson('/api/public/companies/7fk9xp2mq8vn5al3wr6zt1by4cd9hj2s')->assertOk();
+
+        $publishedIds = collect($detail->json('articles'))->pluck('id')->all();
+        $menuArticleIds = [];
+        $walk = function (array $nodes) use (&$walk, &$menuArticleIds): void {
+            foreach ($nodes as $n) {
+                if (($n['type'] ?? null) === 'article') {
+                    $menuArticleIds[] = $n['articleId'] ?? null;
+                }
+                if (($n['type'] ?? null) === 'group' && is_array($n['children'] ?? null)) {
+                    $walk($n['children']);
+                }
+            }
+        };
+        $walk($detail->json('menu.items') ?? []);
+
+        $this->assertNotEmpty($menuArticleIds);
+        foreach ($menuArticleIds as $aid) {
+            $this->assertContains($aid, $publishedIds, "Unpublished article {$aid} leaked into public menu.");
+        }
+        // Draft article md-bh-tao-hoa-don from seeder must NOT appear in public menu
+        $this->assertNotContains('md-bh-tao-hoa-don', $menuArticleIds);
+    }
 }
