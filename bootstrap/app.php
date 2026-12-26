@@ -13,7 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $preserveRichJson = fn (Request $request): bool => $request->is(
+            'api/admin/articles',
+            'api/admin/articles/*',
+            'api/admin/import/*',
+        );
+
+        $middleware->trimStrings(except: [$preserveRichJson]);
+        $middleware->convertEmptyStringsToNull(except: [$preserveRichJson]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

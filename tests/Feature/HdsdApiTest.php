@@ -155,4 +155,133 @@ class HdsdApiTest extends TestCase
             ->assertOk()
             ->assertJsonPath('format', 'hdsd-workspace-v1');
     }
+
+    public function test_publish_preserves_tiptap_whitespace_text_nodes_and_empty_captions(): void
+    {
+        $token = $this->adminToken();
+
+        $richContent = [
+            'type' => 'doc',
+            'content' => [
+                [
+                    'type' => 'paragraph',
+                    'content' => [
+                        ['type' => 'text', 'text' => 'Bước 1: '],
+                        ['type' => 'text', 'marks' => [['type' => 'bold']], 'text' => 'Chọn PO'],
+                        ['type' => 'text', 'text' => ' '],
+                        ['type' => 'text', 'marks' => [['type' => 'italic']], 'text' => ' rồi xuất bản'],
+                    ],
+                ],
+                [
+                    'type' => 'image',
+                    'attrs' => [
+                        'src' => '/uploads/minh-duc/test/img.png',
+                        'alt' => 'test',
+                        'width' => '100%',
+                        'align' => 'center',
+                        'caption' => '',
+                    ],
+                ],
+            ],
+        ];
+
+        // Direct publish (PUT upsert without prior draft save)
+        $res = $this->withToken($token)
+            ->putJson('/api/admin/articles/art_ws_test', [
+                'id' => 'art_ws_test',
+                'companyId' => 'minh-duc',
+                'menuId' => '',
+                'title' => '  Bài viết có khoảng trắng  ',
+                'slug' => '',
+                'description' => '',
+                'status' => 'published',
+                'order' => 0,
+                'content' => $richContent,
+                'images' => [],
+                'attachments' => [],
+                'pruneUnusedMedia' => true,
+            ])
+            ->assertOk();
+
+        $res->assertJsonPath('article.title', 'Bài viết có khoảng trắng');
+        $res->assertJsonPath('article.status', 'published');
+        $res->assertJsonPath('article.content.content.0.content.0.text', 'Bước 1: ');
+        $res->assertJsonPath('article.content.content.0.content.2.text', ' ');
+        $res->assertJsonPath('article.content.content.0.content.3.text', ' rồi xuất bản');
+        $res->assertJsonPath('article.content.content.1.attrs.caption', '');
+
+        // Reload via GET admin & public API
+        $reloaded = $this->withToken($token)
+            ->getJson('/api/admin/articles/art_ws_test')
+            ->assertOk();
+        $reloaded->assertJsonPath('article.content.content.0.content.2.text', ' ');
+        $reloaded->assertJsonPath('article.content.content.1.attrs.caption', '');
+
+        $publicRes = $this->getJson('/api/public/companies/7fk9xp2mq8vn5al3wr6zt1by4cd9hj2s')->assertOk();
+        $pubArticle = collect($publicRes->json('articles'))->firstWhere('id', 'art_ws_test');
+        $this->assertNotNull($pubArticle);
+        $this->assertSame(' ', $pubArticle['content']['content'][0]['content'][2]['text']);
+    }
+
+    public function test_legacy_null_text_nodes_are_self_healed_and_blank_titles_rejected(): void
+    {
+        $token = $this->adminToken();
+
+        // Simulate legacy corrupted record in DB with "text": null and "caption": null
+        \App\Models\Article::query()->create([
+            'id' => 'art_corrupt_legacy',
+            'company_id' => 'minh-duc',
+            'menu_id' => 'md-mua-hang',
+            'title' => 'Bài lỗi cũ',
+            'slug' => 'bai-loi-cu',
+            'status' => 'published',
+            'sort_order' => 0,
+            'content' => [
+                'type' => 'doc',
+                'content' => [
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            ['type' => 'text', 'text' => 'Trước'],
+                            ['type' => 'text', 'text' => null],
+                            ['type' => 'text', 'text' => ''],
+                            ['type' => 'text', 'text' => 'Sau'],
+                        ],
+                    ],
+                    [
+                        'type' => 'image',
+                        'attrs' => [
+                            'src' => '/uploads/minh-duc/x.png',
+                            'caption' => null,
+                            'align' => null,
+                            'width' => null,
+                        ],
+                    ],
+                ],
+            ],
+            'images' => [],
+            'attachments' => [],
+        ]);
+
+        $loaded = $this->withToken($token)
+            ->getJson('/api/admin/articles/art_corrupt_legacy')
+            ->assertOk();
+
+        // null text recovered to single space, empty string text node stripped
+        $nodes = $loaded->json('article.content.content.0.content');
+        $this->assertCount(3, $nodes);
+        $this->assertSame('Trước', $nodes[0]['text']);
+        $this->assertSame(' ', $nodes[1]['text']);
+        $this->assertSame('Sau', $nodes[2]['text']);
+        $this->assertSame('', $loaded->json('article.content.content.1.attrs.caption'));
+        $this->assertSame('center', $loaded->json('article.content.content.1.attrs.align'));
+        $this->assertSame('100%', $loaded->json('article.content.content.1.attrs.width'));
+
+        // Whitespace-only title must still fail validation with 422
+        $this->withToken($token)
+            ->putJson('/api/admin/articles/art_corrupt_legacy', [
+                'title' => '   ',
+            ])
+            ->assertStatus(422);
+    }
 }

@@ -8,6 +8,7 @@ use App\Models\Company;
 use App\Models\MediaFile;
 use App\Models\Menu;
 use App\Support\StorageCleanup;
+use App\Support\TiptapContentSanitizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -57,26 +58,36 @@ class AdminArticleController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $this->validateArticlePayload($request, false);
-        $company = Company::query()->find($validated['companyId']);
+        $companyId = trim((string) $validated['companyId']);
+        $company = Company::query()->find($companyId);
         if (! $company) {
             return response()->json(['error' => 'Công ty không tồn tại.'], 422);
         }
 
-        $id = ! empty($validated['id']) ? trim($validated['id']) : ('art_'.Str::lower(Str::random(10)));
-        $slug = Str::slug($validated['slug'] ?? $validated['title']) ?: $id;
+        $title = trim((string) $validated['title']);
+        if ($title === '') {
+            return response()->json(['error' => 'Tiêu đề không được để trống.'], 422);
+        }
 
-        $article = DB::transaction(function () use ($id, $slug, $validated): Article {
+        $id = ! empty($validated['id']) && trim((string) $validated['id']) !== ''
+            ? trim((string) $validated['id'])
+            : ('art_'.Str::lower(Str::random(10)));
+        $slugInput = trim((string) ($validated['slug'] ?? ''));
+        $slug = Str::slug($slugInput !== '' ? $slugInput : $title) ?: $id;
+        $content = TiptapContentSanitizer::sanitize($validated['content'] ?? null);
+
+        $article = DB::transaction(function () use ($id, $companyId, $title, $slug, $content, $validated): Article {
             $article = Article::query()->updateOrCreate(
                 ['id' => $id],
                 [
-                    'company_id' => $validated['companyId'],
-                    'menu_id' => $validated['menuId'] ?? '',
-                    'title' => trim($validated['title']),
+                    'company_id' => $companyId,
+                    'menu_id' => trim((string) ($validated['menuId'] ?? '')),
+                    'title' => $title,
                     'slug' => $slug,
-                    'description' => $validated['description'] ?? '',
-                    'status' => $validated['status'] ?? 'draft',
+                    'description' => trim((string) ($validated['description'] ?? '')),
+                    'status' => ! empty($validated['status']) ? $validated['status'] : 'draft',
                     'sort_order' => (int) ($validated['order'] ?? 0),
-                    'content' => $validated['content'] ?? ['type' => 'doc', 'content' => [['type' => 'paragraph']]],
+                    'content' => $content,
                     'images' => $validated['images'] ?? [],
                     'attachments' => $validated['attachments'] ?? [],
                 ],
@@ -95,28 +106,36 @@ class AdminArticleController extends Controller
         $validated = $this->validateArticlePayload($request, true);
         $existing = Article::query()->find($id);
 
-        $companyId = $validated['companyId'] ?? $existing?->company_id;
-        if (! $companyId || ! Company::query()->whereKey($companyId)->exists()) {
+        $companyId = trim((string) ($validated['companyId'] ?? $existing?->company_id ?? ''));
+        if ($companyId === '' || ! Company::query()->whereKey($companyId)->exists()) {
             return response()->json(['error' => 'Công ty không tồn tại.'], 422);
         }
 
         $title = array_key_exists('title', $validated) ? trim((string) $validated['title']) : ($existing?->title ?? 'Bài viết mới');
+        if ($title === '') {
+            return response()->json(['error' => 'Tiêu đề không được để trống.'], 422);
+        }
+
         $slug = array_key_exists('slug', $validated)
-            ? (Str::slug((string) $validated['slug']) ?: Str::slug($title) ?: $id)
+            ? (Str::slug(trim((string) $validated['slug'])) ?: Str::slug($title) ?: $id)
             : ($existing?->slug ?? (Str::slug($title) ?: $id));
 
-        $result = DB::transaction(function () use ($id, $companyId, $title, $slug, $validated, $existing): array {
+        $content = array_key_exists('content', $validated)
+            ? TiptapContentSanitizer::sanitize($validated['content'])
+            : TiptapContentSanitizer::sanitize($existing?->content);
+
+        $result = DB::transaction(function () use ($id, $companyId, $title, $slug, $content, $validated, $existing): array {
             $article = Article::query()->updateOrCreate(
                 ['id' => $id],
                 [
                     'company_id' => $companyId,
-                    'menu_id' => array_key_exists('menuId', $validated) ? ($validated['menuId'] ?? '') : ($existing?->menu_id ?? ''),
+                    'menu_id' => array_key_exists('menuId', $validated) ? trim((string) ($validated['menuId'] ?? '')) : ($existing?->menu_id ?? ''),
                     'title' => $title,
                     'slug' => $slug,
-                    'description' => array_key_exists('description', $validated) ? ($validated['description'] ?? '') : ($existing?->description ?? ''),
-                    'status' => $validated['status'] ?? ($existing?->status ?? 'draft'),
+                    'description' => array_key_exists('description', $validated) ? trim((string) ($validated['description'] ?? '')) : ($existing?->description ?? ''),
+                    'status' => ! empty($validated['status']) ? $validated['status'] : ($existing?->status ?? 'draft'),
                     'sort_order' => array_key_exists('order', $validated) ? (int) $validated['order'] : ($existing?->sort_order ?? 0),
-                    'content' => array_key_exists('content', $validated) ? ($validated['content'] ?? ['type' => 'doc', 'content' => [['type' => 'paragraph']]]) : ($existing?->content ?? ['type' => 'doc', 'content' => [['type' => 'paragraph']]]),
+                    'content' => $content,
                     'images' => array_key_exists('images', $validated) ? ($validated['images'] ?? []) : ($existing?->images ?? []),
                     'attachments' => array_key_exists('attachments', $validated) ? ($validated['attachments'] ?? []) : ($existing?->attachments ?? []),
                 ],

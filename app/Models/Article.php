@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\TiptapContentSanitizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -59,7 +60,7 @@ class Article extends Model
             'description' => $this->description ?? '',
             'status' => $this->status,
             'order' => (int) $this->sort_order,
-            'content' => $this->content ?? ['type' => 'doc', 'content' => [['type' => 'paragraph']]],
+            'content' => TiptapContentSanitizer::sanitize($this->content),
             'images' => $this->images ?? [],
             'attachments' => $this->attachments ?? [],
             'createdAt' => $this->created_at?->toISOString() ?? now()->toISOString(),

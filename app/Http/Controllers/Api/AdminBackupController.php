@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Company;
 use App\Models\MediaFile;
 use App\Models\Menu;
+use App\Support\TiptapContentSanitizer;
 use Database\Seeders\HdsdDataSeeder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -303,7 +304,7 @@ class AdminBackupController extends Controller
                         'description' => (string) ($a['description'] ?? ''),
                         'status' => (string) ($a['status'] ?? 'draft'),
                         'sort_order' => (int) ($a['order'] ?? 0),
-                        'content' => $a['content'] ?? ['type' => 'doc', 'content' => [['type' => 'paragraph']]],
+                        'content' => TiptapContentSanitizer::sanitize($a['content'] ?? null),
                         'images' => is_array($a['images'] ?? null) ? $a['images'] : [],
                         'attachments' => is_array($a['attachments'] ?? null) ? $a['attachments'] : [],
                         'created_at' => ! empty($a['createdAt']) ? Carbon::parse($a['createdAt']) : now(),
