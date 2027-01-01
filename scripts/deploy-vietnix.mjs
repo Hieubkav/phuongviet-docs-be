@@ -9,7 +9,7 @@ const SSH_HOST = process.env.DEPLOY_SSH_HOST || 'vietnix-phuongviet-docs-be';
 const REMOTE_DIR = process.env.DEPLOY_REMOTE_DIR || '~/be-docs.phuongvietit.vn';
 const TARGET_BRANCH = process.env.DEPLOY_BRANCH || 'master';
 const ZERO_SHA = '0000000000000000000000000000000000000000';
-const REMOTE_CMD = `cd ${REMOTE_DIR} && git pull origin ${TARGET_BRANCH} && php artisan optimize:clear`;
+const REMOTE_CMD = `cd ${REMOTE_DIR} && git pull origin ${TARGET_BRANCH} && php artisan migrate --force && php artisan optimize:clear`;
 
 function logLine(msg) {
     mkdirSync(dirname(LOG_FILE), { recursive: true });

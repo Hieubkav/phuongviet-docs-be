@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Company;
 use App\Models\Menu;
+use App\Support\StorageCleanup;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -117,7 +119,12 @@ class AdminCompanyController extends Controller
             $company->description = $validated['description'] ?? '';
         }
         if (array_key_exists('logo', $validated)) {
-            $company->logo = $validated['logo'];
+            $newLogo = trim((string) ($validated['logo'] ?? ''));
+            $newLogoVal = $newLogo !== '' ? $newLogo : null;
+            if ($company->logo && $company->logo !== $newLogoVal) {
+                StorageCleanup::deletePublicPath($company->logo);
+            }
+            $company->logo = $newLogoVal;
         }
         if (array_key_exists('status', $validated) && $validated['status']) {
             $company->status = $validated['status'];
@@ -127,6 +134,47 @@ class AdminCompanyController extends Controller
         }
 
         $company->save();
+
+        return response()->json(['company' => $company->toApiArray()]);
+    }
+
+    public function uploadLogo(Request $request, string $id): JsonResponse
+    {
+        $company = Company::query()->find($id);
+        if (! $company) {
+            return response()->json(['error' => 'Không tìm thấy đơn vị.'], 404);
+        }
+
+        $settings = AppSetting::getConfig();
+        $maxKb = max(1, (int) $settings['maxUploadMb']) * 1024;
+
+        $request->validate([
+            'file' => ['required', 'file', "max:{$maxKb}", 'mimes:jpg,jpeg,png,gif,webp,svg,bmp,avif'],
+        ], [
+            'file.max' => "Logo vượt quá dung lượng tối đa {$settings['maxUploadMb']} MB.",
+            'file.mimes' => 'Logo phải là ảnh định dạng JPG, PNG, GIF, WEBP, SVG, BMP hoặc AVIF.',
+        ]);
+
+        $file = $request->file('file');
+        $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
+        $timeTag = base_convert((string) ((int) (microtime(true) * 1000)), 10, 36);
+        $storedName = "logo-{$timeTag}-".Str::lower(Str::random(6)).".{$ext}";
+        $dir = "uploads/{$company->id}/logo";
+
+        $disk = Storage::disk('public');
+        $diskPath = $disk->putFileAs($dir, $file, $storedName);
+        if (! $diskPath) {
+            return response()->json(['error' => 'Không lưu được ảnh logo vào storage.'], 500);
+        }
+
+        $oldLogo = $company->logo;
+        $publicPath = '/'.str_replace('\\', '/', $diskPath);
+        $company->logo = $publicPath;
+        $company->save();
+
+        if ($oldLogo && $oldLogo !== $publicPath) {
+            StorageCleanup::deletePublicPath($oldLogo);
+        }
 
         return response()->json(['company' => $company->toApiArray()]);
     }

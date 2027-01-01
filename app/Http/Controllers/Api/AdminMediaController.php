@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Company;
 use App\Models\MediaFile;
 use App\Support\StorageCleanup;
@@ -40,25 +41,48 @@ class AdminMediaController extends Controller
     public function upload(Request $request): JsonResponse
     {
         $type = $request->input('type', 'image');
-
-        $fileRules = $type === 'attachment'
-            ? ['required', 'file', 'max:30720', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,zip']
-            : ['required', 'file', 'max:15360', 'mimes:jpg,jpeg,png,gif,webp,svg,bmp,avif'];
+        $settings = AppSetting::getConfig();
+        $maxMb = max(1, (int) $settings['maxUploadMb']);
+        $maxKb = $maxMb * 1024;
 
         $validated = $request->validate([
-            'file' => $fileRules,
+            'file' => ['required', 'file', "max:{$maxKb}"],
             'companyId' => ['required', 'string', 'max:100'],
             'articleId' => ['nullable', 'string', 'max:100'],
             'articleSlug' => ['nullable', 'string', 'max:191'],
             'type' => ['nullable', Rule::in(['image', 'attachment'])],
+        ], [
+            'file.uploaded' => 'Tải file lên thất bại (file có thể bị ngắt kết nối hoặc vượt giới hạn máy chủ).',
+            'file.max' => "File vượt quá dung lượng tối đa {$maxMb} MB.",
         ]);
+
+        $file = $request->file('file');
+        $ext = strtolower((string) $file->getClientOriginalExtension());
+
+        $blockedExts = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'php7', 'php8', 'exe', 'bat', 'cmd', 'sh', 'cgi', 'pl', 'htaccess'];
+        if (in_array($ext, $blockedExts, true)) {
+            return response()->json(['error' => "Định dạng .{$ext} không được phép tải lên vì lý do bảo mật."], 422);
+        }
+
+        if ($type === 'image') {
+            $allowedImages = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'avif'];
+            if (! in_array($ext, $allowedImages, true)) {
+                return response()->json(['error' => 'Ảnh chỉ hỗ trợ định dạng: '.implode(', ', $allowedImages).'.'], 422);
+            }
+        } else {
+            $allowedExts = AppSetting::parseExtensions((string) ($settings['allowedAttachmentExt'] ?? ''));
+            if (count($allowedExts) > 0 && ! in_array($ext, $allowedExts, true)) {
+                return response()->json([
+                    'error' => 'Định dạng file không được phép. Cho phép: '.implode(', ', $allowedExts).'.',
+                ], 422);
+            }
+        }
 
         $company = Company::query()->find($validated['companyId']);
         if (! $company) {
-            return response()->json(['error' => 'Công ty không tồn tại.'], 422);
+            return response()->json(['error' => 'Đơn vị không tồn tại.'], 422);
         }
 
-        $file = $request->file('file');
         $originalName = $file->getClientOriginalName() ?: ($type === 'attachment' ? 'attachment' : 'image.png');
         $safeName = strtolower(preg_replace('/[^a-zA-Z0-9._-]+/', '-', $originalName) ?: 'file');
         $prefix = $type === 'attachment' ? 'att' : 'img';

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Article;
 use App\Models\Company;
 use App\Models\MediaFile;
@@ -93,7 +94,8 @@ class AdminArticleController extends Controller
                 ],
             );
 
-            $this->syncArticleMedia($article, (bool) ($validated['pruneUnusedMedia'] ?? false));
+            $autoPrune = (bool) (AppSetting::getConfig()['autoPruneMedia'] ?? true);
+            $this->syncArticleMedia($article, $autoPrune && (bool) ($validated['pruneUnusedMedia'] ?? false));
 
             return $article->fresh();
         });
@@ -141,7 +143,8 @@ class AdminArticleController extends Controller
                 ],
             );
 
-            $removedCount = $this->syncArticleMedia($article, (bool) ($validated['pruneUnusedMedia'] ?? true));
+            $autoPrune = (bool) (AppSetting::getConfig()['autoPruneMedia'] ?? true);
+            $removedCount = $this->syncArticleMedia($article, $autoPrune && (bool) ($validated['pruneUnusedMedia'] ?? true));
 
             return ['article' => $article->fresh(), 'mediaRemoved' => $removedCount];
         });

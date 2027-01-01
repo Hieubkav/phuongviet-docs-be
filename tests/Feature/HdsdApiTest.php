@@ -310,4 +310,109 @@ class HdsdApiTest extends TestCase
         // Draft article md-bh-tao-hoa-don from seeder must NOT appear in public menu
         $this->assertNotContains('md-bh-tao-hoa-don', $menuArticleIds);
     }
+
+    public function test_settings_dynamic_upload_limits_company_logo_and_admin_users_crud(): void
+    {
+        $token = $this->adminToken();
+
+        // 1. Settings GET/PUT
+        $this->withToken($token)
+            ->getJson('/api/admin/settings')
+            ->assertOk()
+            ->assertJsonPath('settings.maxUploadMb', 30)
+            ->assertJsonPath('settings.autoPruneMedia', true);
+
+        $this->withToken($token)
+            ->putJson('/api/admin/settings', [
+                'maxUploadMb' => 50,
+                'autoPruneMedia' => false,
+                'allowedAttachmentExt' => 'pdf,docx,txt,csv',
+            ])
+            ->assertOk()
+            ->assertJsonPath('settings.maxUploadMb', 50)
+            ->assertJsonPath('settings.autoPruneMedia', false)
+            ->assertJsonPath('settings.allowedAttachmentExt', 'pdf,docx,txt,csv');
+
+        // Allowed .txt attachment passes; disallowed .zip fails; blocked .php fails
+        $this->withToken($token)->post('/api/admin/media/upload', [
+            'file' => UploadedFile::fake()->create('guide.txt', 100, 'text/plain'),
+            'companyId' => 'minh-duc',
+            'articleId' => 'md-mh-tao-don-hang',
+            'type' => 'attachment',
+        ])->assertCreated();
+
+        $this->withToken($token)->post('/api/admin/media/upload', [
+            'file' => UploadedFile::fake()->create('archive.zip', 100, 'application/zip'),
+            'companyId' => 'minh-duc',
+            'type' => 'attachment',
+        ])->assertStatus(422);
+
+        $this->withToken($token)->post('/api/admin/media/upload', [
+            'file' => UploadedFile::fake()->create('shell.php', 10, 'text/x-php'),
+            'companyId' => 'minh-duc',
+            'type' => 'attachment',
+        ])->assertStatus(422);
+
+        // 2. Company Logo upload & reset
+        $logoRes = $this->withToken($token)->post('/api/admin/companies/minh-duc/logo', [
+            'file' => UploadedFile::fake()->image('company-logo.png', 120, 120),
+        ])->assertOk();
+
+        $logoPath = (string) $logoRes->json('company.logo');
+        $this->assertStringStartsWith('/uploads/minh-duc/logo/', $logoPath);
+        Storage::disk('public')->assertExists(ltrim($logoPath, '/'));
+
+        // Reset logo to empty -> old logo file removed from storage
+        $this->withToken($token)->putJson('/api/admin/companies/minh-duc', [
+            'logo' => '',
+        ])->assertOk();
+        Storage::disk('public')->assertMissing(ltrim($logoPath, '/'));
+
+        // 3. Admin Users CRUD
+        $listBefore = $this->withToken($token)->getJson('/api/admin/users')->assertOk();
+        $this->assertCount(1, $listBefore->json('users'));
+        $selfId = (string) $listBefore->json('users.0.id');
+
+        // Cannot delete self
+        $this->withToken($token)->deleteJson("/api/admin/users/{$selfId}")->assertStatus(422);
+
+        // Create second admin user
+        $createdUser = $this->withToken($token)->postJson('/api/admin/users', [
+            'username' => 'qa_staff',
+            'password' => 'Secret1234',
+        ])->assertCreated();
+        $newUserId = (string) $createdUser->json('user.id');
+        $this->assertSame('qa_staff', $createdUser->json('user.username'));
+
+        // Duplicate username -> 409
+        $this->withToken($token)->postJson('/api/admin/users', [
+            'username' => 'qa_staff',
+            'password' => 'Secret1234',
+        ])->assertStatus(409);
+
+        // New user can log in
+        $this->postJson('/api/auth/login', [
+            'username' => 'qa_staff',
+            'password' => 'Secret1234',
+        ])->assertOk();
+
+        // Change password
+        $this->withToken($token)->patchJson("/api/admin/users/{$newUserId}", [
+            'password' => 'NewPass9999',
+        ])->assertOk();
+
+        $this->postJson('/api/auth/login', [
+            'username' => 'qa_staff',
+            'password' => 'Secret1234',
+        ])->assertUnauthorized();
+
+        $this->postJson('/api/auth/login', [
+            'username' => 'qa_staff',
+            'password' => 'NewPass9999',
+        ])->assertOk();
+
+        // Delete new user
+        $this->withToken($token)->deleteJson("/api/admin/users/{$newUserId}")->assertOk();
+        $this->assertCount(1, $this->withToken($token)->getJson('/api/admin/users')->json('users'));
+    }
 }
